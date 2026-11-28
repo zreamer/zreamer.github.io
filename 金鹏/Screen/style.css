@@ -36,3 +36,20 @@ input{
     background-color: #f9f9f9;
     box-sizing: border-box;
 }
+
+button {
+    background-color: #f7f7f7;
+    color: rgb(0, 0, 0);
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+select {
+    padding: 5px;
+    margin: 5px 0;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}

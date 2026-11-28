@@ -30,6 +30,7 @@
             .replaceAll('\"', '')
             .replaceAll(tag, '')
             .replaceAll(":", "")
+            .replaceAll(' ','')
             ;
 
 
@@ -49,7 +50,7 @@
         form.append("user", DB_INFO.user);
         form.append("secret", DB_INFO.secret);
         form.append("action", "update");
-        form.append("tag", document.getElementById('adript').value+'_'+tag);
+        form.append("tag", tag);
         form.append("value", value);
         try {
             const res = await fetch(DB_INFO.api, {
@@ -81,7 +82,9 @@
             document.getElementById('version').innerText = verText;
             document.getElementById('contact').innerText = contact;
             document.getElementById('allowance').innerText = allowance;
-            document.getElementById('list').innerHTML = list.replaceAll(',', '<br>');
+            if(document.activeElement!=document.getElementById('list')){
+            document.getElementById('list').innerHTML = list.replaceAll(',', '<br>');}
+            document.getElementById('editList').value=list;
         } finally {
             isFetching = false;
         }
@@ -98,7 +101,7 @@
         const tag = document.getElementById("info").value;
         const val = document.getElementById("editInput").value.trim();
         if (!val) return alert("内容不能为空");
-        const ok = await writeDB(tag, val);
+        const ok = await writeDB(document.getElementById('adript').value+'_'+tag, val);
         if (ok) {
             alert("修改成功");
             document.getElementById("editInput").value = "";
@@ -154,3 +157,29 @@ async function pollinationsChat(messages, model = "openai") {
 
 // 调用示例
 
+function prev() {
+  const list = document.getElementById('list').innerHTML.split('<br>');
+  const current = document.getElementById('adript').value;
+  const index = list.indexOf(current);
+  if (index > 0) {
+    document.getElementById('adript').value = list[index - 1];
+    refreshAll();
+  }
+}
+
+function next() {
+  const list = document.getElementById('list').innerHTML.split('<br>');
+  const current = document.getElementById('adript').value;
+  const index = list.indexOf(current);
+  if (index < list.length - 1) {
+    document.getElementById('adript').value = list[index + 1];
+    refreshAll();
+  } else {document.getElementById('adript').value = list[index + 1];
+    refreshAll();
+}
+}
+
+async function submitList(){
+writeDB('list',document.getElementById('editList').value);
+alert('提交成功');
+}

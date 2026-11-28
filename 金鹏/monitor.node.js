@@ -4,9 +4,9 @@ const { URLSearchParams } = require('url');
 
 // ===================== 配置区 =====================
 const JAVA_BIN = "java";
-const SERVER_JAR = "/home/zreamer/Desktop/Minecraft/Mods/fabric.jar";
-const MC_WORK_DIR = "/home/zreamer/Desktop/Minecraft/Mods";
-const XMS = "-Xms2G";
+const SERVER_JAR = "./server.jar";
+const MC_WORK_DIR = "./";
+const XMS = "-Xms4G";
 const XMX = "-Xmx4G";
 const MAX_CHAR = 500;
 const API_URL = "https://tinywebdb.appinventor.space/api";
@@ -62,15 +62,15 @@ async function uploadToDB() {
 
     const req = http.request(opts, (res) => {
         if (res.statusCode >= 200 && res.statusCode < 300) {
-            console.log("[DB ✅] 上传成功，长度：", nowText.length);
+          
             lastUploadText = nowText;
         } else {
-            console.log("[DB ❌] 状态码：", res.statusCode);
+            console.log("无法连接到服务器", res.statusCode);
         }
         uploadLock = false;
     });
     req.on("error", (e) => {
-        console.log("[DB 异常]", e.message);
+        console.log("服务器异常", e.message);
         uploadLock = false;
     });
     req.write(postBody);
@@ -79,7 +79,6 @@ async function uploadToDB() {
 
 setInterval(uploadToDB, UPLOAD_INTERVAL);
 
-console.log("==== MC监听｜末尾500字上传TinyWebDB ====");
 const mc = spawn(JAVA_BIN, [XMS, XMX, "-jar", SERVER_JAR, "nogui"], {
     cwd: MC_WORK_DIR
 });
@@ -113,39 +112,7 @@ process.stdin.on("data", (d) => {
 
 // 标准RCON发送函数
 async function rconSend(cmd) {
-    return new Promise((resolve, reject) => {
-        const net = require('net');
-        const socket = new net.Socket();
-        socket.setTimeout(3000);
-        socket.connect(RCON_PORT, RCON_HOST, () => {
-            // 登录包
-            const loginBuf = Buffer.alloc(14 + RCON_PASS.length);
-            loginBuf.writeInt32LE(10 + RCON_PASS.length, 0);
-            loginBuf.writeInt32LE(1, 4);
-            loginBuf.writeInt32LE(3, 8);
-            loginBuf.write(RCON_PASS, 12);
-            loginBuf.writeInt8(0, 12 + RCON_PASS.length);
-            loginBuf.writeInt8(0, 13 + RCON_PASS.length);
-            socket.write(loginBuf);
-            // 命令包
-            const cmdBuf = Buffer.alloc(14 + cmd.length);
-            cmdBuf.writeInt32LE(10 + cmd.length, 0);
-            cmdBuf.writeInt32LE(2, 4);
-            cmdBuf.writeInt32LE(2, 8);
-            cmdBuf.write(cmd, 12);
-            cmdBuf.writeInt8(0, 12 + cmd.length);
-            cmdBuf.writeInt8(0, 13 + cmd.length);
-            socket.write(cmdBuf);
-        });
-        let res = "";
-        socket.on("data", (d) => res += d.toString());
-        socket.on("close", () => resolve(res));
-        socket.on("error", (e) => reject(e));
-        socket.on("timeout", () => {
-            socket.destroy();
-            reject(new Error("RCON超时"));
-        })
-    });
+    
 }
 
 // tinywebdb get，替换fetch，改用http，兼容所有node版本
@@ -197,7 +164,7 @@ ___________________________________________
 
             stopTriggered = true;
           
-            spawn('kill -9 $PPID');
+            spawn('pkill -9 java');
             return 0;
         }
     }catch(e){
@@ -228,10 +195,10 @@ setInterval(async () => {
     if(workTime || sleepTime){
         timeLock = true;
         if(workTime){
-            await rconSend('ban @a 不准占用工作或学习时间游玩！！！');
+            spawn('echo 工作时间不许开服 && pkill -9 java');
         }else{
-            await rconSend('ban @a 不准占用休息时间游玩！！！');
+            await rconSend('echo 休息时间不准开服 && ban @a 不准占用休息时间游玩！！！');
         }
-        await rconSend('stop');
+        
     }
 }, 2000);
