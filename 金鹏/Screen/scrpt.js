@@ -30,7 +30,7 @@
             .replaceAll('\"', '')
             .replaceAll(tag, '')
             .replaceAll(":", "")
-            .replaceAll(' ','')
+            
             ;
 
 
@@ -83,7 +83,7 @@
             document.getElementById('contact').innerText = contact;
             document.getElementById('allowance').innerText = allowance;
             if(document.activeElement!=document.getElementById('list')){
-            document.getElementById('list').innerHTML = list.replaceAll(',', '<br>');}
+            document.getElementById('list').innerHTML = list.replaceAll(' ','').replaceAll(',', '<br>');}
             document.getElementById('editList').value=list;
         } finally {
             isFetching = false;
