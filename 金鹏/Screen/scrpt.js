@@ -68,14 +68,20 @@
         if (isFetching) return;
         isFetching = true;
         try {
-            const [logText, modText, verText] = await Promise.all([
+            const [logText, modText, verText, contact, allowance, list] = await Promise.all([
                 readDB(document.getElementById('adript').value+'_'+'mclog_tail'),
                 readDB(document.getElementById('adript').value+'_'+'mcmod'),
-                readDB(document.getElementById('adript').value+'_'+'mcversion')
+                readDB(document.getElementById('adript').value+'_'+'mcversion'),
+                readDB(document.getElementById('adript').value+'_'+'contact'),
+                readDB(document.getElementById('adript').value+'_'+'allowance'),
+                readDB('list')
             ]);
             document.getElementById('logs').innerText = logText;
             document.getElementById('mods').innerText = modText;
             document.getElementById('version').innerText = verText;
+            document.getElementById('contact').innerText = contact;
+            document.getElementById('allowance').innerText = allowance;
+            document.getElementById('list').innerHTML = list.replaceAll(',', '<br>');
         } finally {
             isFetching = false;
         }
