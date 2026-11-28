@@ -1,46 +1,4 @@
-<h1>国家私人游戏服务器监督管理平台服务器电子运营执照<sub>(建言献策版)</sub></h1>
-<table style="height:95%;width:100%;" border="1">
-    <tr>
-        <td>
-            <h2>服务器基本信息</h2>
-            <ul>
-                <li>服务器地址:<input placeholder="请输入地址" id="adript"></li>
-                <li>版本号：<span id="version">Minecraft Java Edition 26.3 Fabric (Modded)</span></li>
-                <li>装载的模组：<span id="mods">X-ray</span></li>
-            </ul>
-        </td>
-        <td>
-            <h2>服务器运行日志</h2>
-            <p id="logs">Zreamer joined the game<br>
-            Zreamer completed the challenge [Server Environment Protector]<br>
-            Zreamer left the game
-            </p>
-        </td>
-    </tr>
-    <tr>
-        <td>
-            <h2>服务器情况AI分析</h2>
-            <p id="aiReport">目前情况良好，风清气正，暂未发现不良情况发生(由于成本原因，模型正在训练有望下次更新加入)</p>
-        </td>
-        <td>
-            <h2>操作</h2>
-            <h3>修改信息</h3>
-            <select id="info">
-                <option value="mcversion">版本号</option>
-                <option value="mcmod">装载的模组</option>
-                <option value="mclog_tail">运行日志</option>
-            </select>
-            <br>
-            <input id="editInput" placeholder="填入修改后的信息">
-            <button id="submitBtn">提交</button>
-            <br>
-            <button id="stopBtn" style="color:red">强制停运</button>
-        </td>
-    </tr>
-</table>
-
-<script>
-    // 【警告】密钥明文前端，仅本地离线使用！禁止公网部署！
+ // 【警告】密钥明文前端，仅本地离线使用！禁止公网部署！
     const DB_INFO = {
         api: "https://tinywebdb.appinventor.space/api",
         user: "ss2603",
@@ -58,7 +16,7 @@
     form.append("user", DB_INFO.user);
     form.append("secret", DB_INFO.secret);
     form.append("action", "get");
-    form.append("tag", document.getElementById('adript').value+'_'+tag);
+    form.append("tag", tag);
     try {
         const res = await fetch(DB_INFO.api, {
             method: "POST",
@@ -68,8 +26,10 @@
         const rawTxt = await res.text();
 
         let val = rawTxt.replace("{", "")
-            .replace("}", "")
-            .replace('\"', '')
+            .replaceAll("}", "")
+            .replaceAll('\"', '')
+            .replaceAll(tag, '')
+            .replaceAll(":", "")
             ;
 
 
@@ -109,9 +69,9 @@
         isFetching = true;
         try {
             const [logText, modText, verText] = await Promise.all([
-                readDB('mclog_tail'),
-                readDB('mcmod'),
-                readDB('mcversion')
+                readDB(document.getElementById('adript').value+'_'+'mclog_tail'),
+                readDB(document.getElementById('adript').value+'_'+'mcmod'),
+                readDB(document.getElementById('adript').value+'_'+'mcversion')
             ]);
             document.getElementById('logs').innerText = logText;
             document.getElementById('mods').innerText = modText;
@@ -119,6 +79,12 @@
         } finally {
             isFetching = false;
         }
+        await pollinationsChat([
+{role:"system", content:"查验服务器风气"},
+  {role:"user", content:document.getElementById('logs').innerText}
+]).then(reply=>{
+  document.getElementById('aiReport').innerText=reply;
+});
     }
 
     // 提交修改
@@ -182,5 +148,3 @@ async function pollinationsChat(messages, model = "openai") {
 
 // 调用示例
 
-
-</script>

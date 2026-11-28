@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="style.css">
+<CENTER>
+<h1>国家私人游戏服务器监督管理平台服务器电子运营执照<sub>(建言献策版)</sub></h1>
+
+</CENTER>
+
+<div class="panel"><div style="display: flex;">
+   <div class="part" style="border-top-left-radius: 10px;">
+            <h2>服务器基本信息</h2>
+            <ul>
+                <li>服务器地址:<input placeholder="请输入地址" id="adript"></li>
+                <li>版本号：<span id="version">Minecraft Java Edition 26.3 Fabric (Modded)</span></li>
+                <li>装载的模组：<span id="mods">X-ray</span></li>
+            </ul>
+    </div>
+    <div class="part" style="border-top-right-radius: 10px;">
+            <h2>服务器运行日志</h2>
+            <p id="logs">Zreamer joined the game<br>
+            Zreamer completed the challenge [Server Environment Protector]<br>
+            Zreamer left the game
+            </p>
+            
+    </div></div><div style="display: flex;">
+    <div class="part" style="border-bottom-left-radius: 10px;">
+<h2>服务器情况AI分析</h2>
+            <p id="aiReport"></p>
+        
+    </div>
+    <div class="part" style="border-bottom-right-radius: 10px;">
+            <h2>操作</h2>
+            
+            <div style="display: flex;">
+            
+            <div>
+            <h3>修改信息</h3>
+            <select id="info">
+                <option value="mcversion">版本号</option>
+                <option value="mcmod">装载的模组</option>
+                <option value="mclog_tail">运行日志</option>
+                <option value="contact">联系方式</option>
+
+            </select>
+            <br>
+            <input id="editInput" placeholder="填入修改后的信息">
+            <button id="submitBtn">提交</button></div><div style="margin-left: 10px;"><h3>修改列表</h3>
+            
+            
+            
+            <textarea id="editList" placeholder="修改列表(用逗号分隔)" ></textarea>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            </div></div>
+            <br>
+            <button id="stopBtn" style="color:red">强制停运</button>
+    </div></div>
+</div>
+<script src="scrpt.js">
+   
+</script>
