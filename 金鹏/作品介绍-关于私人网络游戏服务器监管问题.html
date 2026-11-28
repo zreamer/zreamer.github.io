@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于私人网络游戏服务器监管问题</title>
+
+</head>
+<body>
+<div class="page">
+
+  <h1 class="title">关于私人网络游戏服务器监管问题</h1>
+  <p class="author">作者：张帅祺</p>
+
+  <div class="lead">
+    <p><strong>引言</strong>：近些年来，随着网络游戏的发展，私人网络游戏服务器逐渐兴起。越来越多的人为了追求自由、玩法多样化和多人游玩，选择进入私人网络游戏服务器游玩。但是，当前并没有专门的管理办法和管理平台出台。尤其是未成年人沉迷于私人网络游戏服务器、在私人网络游戏服务器付费等纠纷频发，对建设清朗网络环境造成了不良影响。</p>
+  </div>
+
+  <div class="abstract">
+    <p><strong>Abstract</strong>: In recent years, with the development of the online game industry, private game servers have gradually emerged. More and more players choose to play on private game servers because of freedom, diverse gameplay and multiplayer experience. However, no specialized management measures or platform have been released to supervise private game servers. In particular, disputes caused by minors becoming addicted to private game servers and making payments on them occur frequently, which adversely affects the construction of a clean Internet environment.</p>
+  </div>
+
+  <h2>0. 创作背景</h2>
+  <p>当前，随着网络游戏行业的发展，网络环境日益复杂，各种费用纠纷和不良风气频发。尤其是私人服务器缺少监管，导致这类问题在私人服务器中尤为明显。加强对私人游戏的监管显得十分必要。</p>
+  <p>以下几个案例充分证明了加强监管的紧迫性。</p>
+
+  <h3>0.1. 案例一：诱导未成年大额充值</h3>
+  <p>一名10岁小学生，两周内在该私服充值6.3万元。服主明知对方是未成年人，仍引导孩子私下转账、删除银行扣款短信、隐瞒消费记录；售卖高价特权、专属装备、无敌权限，使氪金玩家直接碾压普通玩家。家长发现后报警、投诉，服务器关停，引发广泛讨论。</p>
+  <p class="note">（值得注意的是，该游戏的EULA协议已明确说明禁止私服盈利。）</p>
+
+  <h3>0.2. 案例二：游戏严重影响生活</h3>
+  <p>小A，初二学生，原本成绩中上。接触一款生存私服后，被领地建设、资源收集和朋友联机吸引。每天放学回家先上线，作业拖到深夜；周末从早上玩到半夜，经常熬到一两点，白天上课犯困走神。</p>
+  <p>私服里有持续的活动、领地保护、物资交易，他害怕下线之后别人偷东西、错过活动，不敢下线。短短半学期，名次从班级前15掉到倒数，作业经常不交、错题堆积。家长没收手机后，他想办法借同学账号、偷偷借设备登录私服，亲子冲突不断。</p>
+
+  <h2>1. 设计方案</h2>
+  <p>1.1. <strong>服务器端</strong>，使用NodeJS对服务器进行管理，实时上传服务器stdout日志。当接收到“强制停运”指令时，第一时间响应，关闭服务器并通知玩家原因。此外，夜间和工作日8:00--17:00也禁止服务器运行，以杜绝夜间和工作日沉迷游戏对工作和健康造成的影响。</p>
+  <p>1.2. <strong>监管大屏</strong>可以实时看到日志，且可以一键关服。同时加入了AI辅助监测，帮助监管人员快速发现问题</p>
+  <p>1.3. <strong>玩家端</strong>：玩家可以使用玩家端查询服务器是否合规，操作方法见下文。</p>
+
+  <h2>2. 操作方法</h2>
+
+  <h3>2.1. 服务器端</h3>
+
+  <h3>2.1.1 安装必要依赖</h3>
+  <p>在安装了Minecraft<sup>1</sup> Java版的服务器上安装NodeJS。</p>
+<pre><code>sudo apt upgrade
+sudo apt update
+sudo apt install nodejs
+</code></pre>
+  <p>安装好后测试：</p>
+<pre><code>node
+</code></pre>
+
+  <h3>2.1.2 部署JS文件</h3>
+  <p>2.1.2.1. 进入Minecraft Server文件夹<code>/home/用户名/Minecraft/Mods/</code>，将<code>monitor.node.js</code>放入该文件夹。为了保证不被篡改，本程序一人一码，如需安装，请联系我们以获取专属包。</p>
+  <p>2.1.2.2. 在此文件夹按<code>Ctrl+.</code>打开终端，</p>
+<pre><code>npm i rcon
+npm i child-process
+npm i url
+npm i net
+npm i fs
+npm i path
+</code></pre>
+  <p>补全依赖。</p>
+  <p>2.1.2.3. 在此文件夹，</p>
+<pre><code>node monitor.node.js
+</code></pre>
+  <p>保持终端不要关闭。</p>
+  <p>打开内网穿透功能，即可成功部署接入管理平台的Minecraft Java服务器。</p>
+
+  <h3>2.2. 大屏端</h3>
+  <p>双击screen.html即可运行。在输入框输入服务器地址，可以查看服务器实时日志、服务器AI分析等内容。轻按“强制停运”可以强行停止违规服务器。被强行停运的服务器不易恢复运行。长按或右键“强制停运”可以恢复运行权。</p>
+
+  <h3>2.3 玩家端</h3>
+  <p>玩家端用于帮助玩家判别服务器是否真正接入监管。玩家在Minecraft Java版进入服务器，同时打开监管网站（相关部门宜将player.html部署在公开网站上），输入服务器地址查看上传到平台的日志。在Minecraft Java版中按下<code>T</code>键，对比游戏内日志与网站上的异同。若完全相同或大同小异，则代表服务器已经正确接入监管系统。如果为空，则可在聊天中发一条消息。如果数秒后可以在平台看到刚才发的消息，也说明服务器已经正确接入监管系统。</p>
+  <div class="warn"><strong>请不要轻易进入尚未接入平台的服务器游玩！</strong></div>
+<h3>有关实施</h3>
+首先,应该成立相关部门,专人监管私人游戏服务器
+将要运行私人游戏服务器的服主应向相关部门以邮件或其他方式发送开服申请,内容须包括姓名、联系方式、游戏版本、运营地址、模组信息、端口号、运行内存等
+相关部门收到此申请后，开始定制监管平台客户端：将25590改为提供的端口号，将katherine-featuring.tun.ply.gg改为运营地址,把参数列表中的XmxnG和XmsnG中的n改为运行内存
+在平台上,先在下拉选择框中选择列表,追加上运行地址;按上一页和下一页,切到该地址;再录入联系方式、游戏版本、运营地址、模组信息等
+  <h2>3. 讨论</h2>
+
+  <h3>3.1. 为什么使用NodeJS编写后端</h3>
+  <p>首先，NodeJS文件体积小，配置简单。其次，NodeJS可以在绝大多数服务器操作系统（Windows，以及诸如Ubuntu、Debian、Arch、中科方德、统信UOS的Linux发行版）上运行。再次，NodeJS开源免费，大大降低了使用成本。</p>
+
+  <h3>3.2. 为什么要为Minecraft编写监控程序</h3>
+  <p>Minecraft是目前国内游玩人数最多的视频游戏，因此导致了Minecraft私服问题集中。同时，Minecraft版权声明中允许非商业化的修改，为开发此监管平台提供了有利条件。</p>
+
+  <h3>3.3. 编写此监管系统有何好处</h3>
+  <p>首先，<strong>可以减少游戏沉迷的发生</strong>。本服务器监管程序会在夜间和工作日的工作时间自动停止运行，减少了因一心打游戏而放弃正业的现象发生。</p>
+  <p>其次，<strong>可以让游戏私服运行过程透明</strong>。在大屏上可以实时查看服务器最新日志，并由AI分析，避免了游戏私服因为付费、沉迷等原因造成的纠纷因证据缺失而陷入僵局。</p>
+  <p>最后但同等重要地，<strong>可以净化网络环境</strong>。当今网络环境纷繁复杂，因为游戏私服带来的不良风气在网络环境中盛行，经常有人因为私人服务器的纠纷无端受到强烈网暴，给当事人身心健康甚至生命安全带来了严重不良影响。此监管平台可以让有关部门快速发现并制止不良风气。</p>
+
+  <h2>4. 展望</h2>
+  <p>我会持续地维护更新本项目。未来，我还会把<strong>防沉迷、防不良风气机制</strong>和<strong>游戏运作机制</strong>相结合，让落实监管成为玩家们的希望而非负担；把<strong>人工智能</strong>与<strong>服务器设计</strong>结合起来，让玩家在游玩私服的同时<strong>学习知识，获得成长</strong>。</p>
+
+  <h2>5. 声明</h2>
+  <p>本项目使用了AI进行优化逻辑和数据分析；本人无任何利益关系。</p>
+
+  <p class="footnote"><sup>1</sup>Minecraft是Microsoft和Mojang AB的注册商标。</p>
+
+</div>
+</body>
+</html>

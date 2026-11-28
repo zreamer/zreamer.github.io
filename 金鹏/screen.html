@@ -1,0 +1,186 @@
+<h1>国家私人游戏服务器监督管理平台服务器电子运营执照<sub>(建言献策版)</sub></h1>
+<table style="height:95%;width:100%;" border="1">
+    <tr>
+        <td>
+            <h2>服务器基本信息</h2>
+            <ul>
+                <li>服务器地址:<input placeholder="请输入地址" id="adript"></li>
+                <li>版本号：<span id="version">Minecraft Java Edition 26.3 Fabric (Modded)</span></li>
+                <li>装载的模组：<span id="mods">X-ray</span></li>
+            </ul>
+        </td>
+        <td>
+            <h2>服务器运行日志</h2>
+            <p id="logs">Zreamer joined the game<br>
+            Zreamer completed the challenge [Server Environment Protector]<br>
+            Zreamer left the game
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <h2>服务器情况AI分析</h2>
+            <p id="aiReport">目前情况良好，风清气正，暂未发现不良情况发生(由于成本原因，模型正在训练有望下次更新加入)</p>
+        </td>
+        <td>
+            <h2>操作</h2>
+            <h3>修改信息</h3>
+            <select id="info">
+                <option value="mcversion">版本号</option>
+                <option value="mcmod">装载的模组</option>
+                <option value="mclog_tail">运行日志</option>
+            </select>
+            <br>
+            <input id="editInput" placeholder="填入修改后的信息">
+            <button id="submitBtn">提交</button>
+            <br>
+            <button id="stopBtn" style="color:red">强制停运</button>
+        </td>
+    </tr>
+</table>
+
+<script>
+    // 【警告】密钥明文前端，仅本地离线使用！禁止公网部署！
+    const DB_INFO = {
+        api: "https://tinywebdb.appinventor.space/api",
+        user: "ss2603",
+        secret: "9d748a61"
+    };
+
+    let isFetching = false; // 防止并发刷屏
+
+    function showAlert(msg) {
+        alert(msg);
+    }
+
+    async function readDB(tag) {
+    const form = new FormData();
+    form.append("user", DB_INFO.user);
+    form.append("secret", DB_INFO.secret);
+    form.append("action", "get");
+    form.append("tag", document.getElementById('adript').value+'_'+tag);
+    try {
+        const res = await fetch(DB_INFO.api, {
+            method: "POST",
+            body: form
+        })
+        if (!res.ok) throw new Error(`接口异常：${res.status}`);
+        const rawTxt = await res.text();
+
+        let val = rawTxt.replace("{", "")
+            .replace("}", "")
+            .replace('\"', '')
+            ;
+
+
+        // 兜底：如果拿到的是 { 或者空，返回 null！
+        if(val.trim() === "" || val.trim() === "{"){
+            return null;
+        }
+        return val;
+    } catch (err) {
+        alert("数据库读取错误：", err.message);
+        return null; // 返回null，代表不覆盖页面
+    }
+}
+
+    async function writeDB(tag, value) {
+        const form = new FormData();
+        form.append("user", DB_INFO.user);
+        form.append("secret", DB_INFO.secret);
+        form.append("action", "update");
+        form.append("tag", document.getElementById('adript').value+'_'+tag);
+        form.append("value", value);
+        try {
+            const res = await fetch(DB_INFO.api, {
+                method: "POST",
+                body: form
+            })
+            if (!res.ok) throw new Error(`写入失败：${res.status}`);
+            return true;
+        } catch (err) {
+            alert("写入错误：" + err.message);
+            return false;
+        }
+    }
+
+    async function refreshAll() {
+        if (isFetching) return;
+        isFetching = true;
+        try {
+            const [logText, modText, verText] = await Promise.all([
+                readDB('mclog_tail'),
+                readDB('mcmod'),
+                readDB('mcversion')
+            ]);
+            document.getElementById('logs').innerText = logText;
+            document.getElementById('mods').innerText = modText;
+            document.getElementById('version').innerText = verText;
+        } finally {
+            isFetching = false;
+        }
+    }
+
+    // 提交修改
+    document.getElementById("submitBtn").onclick = async () => {
+        const tag = document.getElementById("info").value;
+        const val = document.getElementById("editInput").value.trim();
+        if (!val) return alert("内容不能为空");
+        const ok = await writeDB(tag, val);
+        if (ok) {
+            alert("修改成功");
+            document.getElementById("editInput").value = "";
+            refreshAll();
+        }pollinationsChat([
+{role:"system", content:"查验服务器风气"},
+  {role:"user", content:document.getElementById('logs').innerText}
+]).then(reply=>{
+  document.getElementById('aiReport').innerText=reply;
+});
+    }
+
+    // 强制停运按钮（示例：写一个停运标记）
+    document.getElementById("stopBtn").onclick = async () => {
+        if (!confirm("确认强制停运？")) return;
+        const ok = await writeDB('_allowance', 'stop');
+        if (ok) {
+            alert("已标记为强制停运");
+        }
+    }
+    
+    document.getElementById("stopBtn").oncontextmenu = async () => {
+        if (!confirm("确认解封？")) return;
+        const ok = await writeDB('_allowance', '');
+        if (ok) {
+            alert("已标记为解封");
+        }
+    }
+
+    // 启动轮询
+    refreshAll();
+    setInterval(refreshAll, 5000);/**
+ * 调用 Pollinations 文本API，一次性拿到全部结果
+ * @param {Array} messages 对话数组 [{role:"user",content:"xxx"}]
+ * @param {string} model 模型：openai / mistral / qwen
+ * @returns {string} 回答文本
+ */
+async function pollinationsChat(messages, model = "openai") {
+  const res = await fetch("https://text.pollinations.ai/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      messages,
+      model,
+      temperature: 0.7
+    })
+  });
+  if (!res.ok) alert("请求失败：" + res.status);
+  return await res.text();
+}
+
+// 调用示例
+
+
+</script>
