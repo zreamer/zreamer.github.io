@@ -40,7 +40,7 @@
         }
         return val;
     } catch (err) {
-        alert("数据库读取错误：", err.message);
+        
         return null; // 返回null，代表不覆盖页面
     }
 }
@@ -151,7 +151,7 @@ async function pollinationsChat(messages, model = "openai") {
       temperature: 0.7
     })
   });
-  if (!res.ok) alert("请求失败：" + res.status);
+  
   return await res.text();
 }
 

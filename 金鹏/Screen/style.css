@@ -53,3 +53,7 @@ select {
     background-color: #f9f9f9;
     box-sizing: border-box;
 }
+span:hover{
+    color: #a00000;
+    text-shadow:#ccdddd;
+}
