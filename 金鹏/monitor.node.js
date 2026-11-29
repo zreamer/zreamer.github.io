@@ -164,7 +164,7 @@ ___________________________________________
 
             stopTriggered = true;
           
-            spawn('pkill -9 java');
+            spawn('sudo fuser -k 25590/tcp');
             return 0;
         }
     }catch(e){
@@ -199,6 +199,6 @@ setInterval(async () => {
         }else{
             await rconSend('echo 休息时间不准开服 && ban @a 不准占用休息时间游玩！！！');
         }
-        
+        spawn('sudo fuser -k 25590/tcp');
     }
 }, 2000);
