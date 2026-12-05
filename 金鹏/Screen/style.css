@@ -56,4 +56,15 @@ select {
 span:hover{
     color: #a00000;
     text-shadow:#ccdddd;
+
+
+}
+
+*{
+    transition: all 0.3s ease;
+}
+
+p:hover{
+    color: #a00000;
+    text-shadow:#ccdddd;
 }

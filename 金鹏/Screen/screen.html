@@ -20,7 +20,7 @@
 <button onclick="next()">下一页</button>
             </div><div style="margin-left: 10px;"><h3>服务器列表</h3>
             
-            
+            <button onclick="addServer()">添加服务器</button>
             
             <p id="list"></p>
             
@@ -90,7 +90,25 @@
             <br>
             <button id="stopBtn" style="color:red">强制停运</button>
     </div></div>
-</div>
+</div><div style="height:100vh;width:100vw;background-color:#00000077;position:fixed;top:0;left:0;display:none;" id="addServerWindowMask">
+<div style="height:80%;width:700px;overflow:auto;display:none;background-color:#fcfcfc;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);border-radius: 10px;padding: 20px;" id="addServerWindow">
+
+        <h1>添加服务器</h1>
+        
+        <p>服务器地址:<input placeholder="请输入地址" id="adript2"></p>
+        <p>版本号:<input placeholder="请输入版本号" id="version2"></p>
+        <p>装载的模组:<input placeholder="请输入装载的模组" id="mods2"></p>
+        <p>联系方式:<input placeholder="请输入联系方式" id="contact2"></p>
+        <p>内存:<input placeholder="请输入内存" id="memoryInUse"></p>
+        <p>端口:<input placeholder="请输入端口" id="port"></p>
+        <p>服务器JAR文件名:<input placeholder="请输入服务器JAR文件名" id="serverJarFileName"></p>
+
+        <button onclick="addServerSubmit()">提交</button><br>
+        <code id="monitoringCode" style="display:none;">
+                <button onclick="downloadCode()" style="position: relative;top: 10px;right: 10px;">下载代码</button>
+        </code>
+        <button onclick="closeAddServerWindow()" style="background-color: #aaaaaa;position: absolute;top: 10px;right: 10px;border-radius: 50%;width: 30px;height: 30px;padding:0;text-align: center;line-height: 0;color:aliceblue;">x</button>
+</div></div>
 <script src="scrpt.js">
    
 </script>

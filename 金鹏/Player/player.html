@@ -186,7 +186,7 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
         
             <h2>服务器列表</h2>
             <p id="list">katherin-featuring.tun.ply.gg</p>
-        
+        <audio id="audio" style="display:none" type="audio/mpeg"></audio>
              <button id="next"  style="box-shadow: inset 0 -6px 0 var(--mc-vanilla-green-6),inset 0 6px 0 var(--mc-vanilla-green-4);
   color: var(--mc-core-white);
   font-weight: 800;
@@ -199,7 +199,7 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
   padding: .9375rem 1.75rem;
     padding-right: 1.75rem;
   text-decoration: none;background: linear-gradient(0deg,rgba(0,0,0,.1),rgba(0,0,0,.1)),var(--mc-vanilla-green-5);
-" class="MC_Button MC_Button_Hero MC_Glyph_Link_B MC_Button" onclick="nextServer()">Next...</button>
+" class="MC_Button MC_Button_Hero MC_Glyph_Link_B MC_Button" onmouseenter="playAudio('assets/next.mp3')" onclick="nextServer()">下一页</button>
             <button onclick="prev()" style="box-shadow: inset 0 -6px 0 var(--mc-vanilla-green-6),inset 0 6px 0 var(--mc-vanilla-green-4);
   color: var(--mc-core-white);
   font-weight: 800;
@@ -212,9 +212,26 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
   padding: .9375rem 1.75rem;
     padding-right: 1.75rem;
   text-decoration: none;background: linear-gradient(0deg,rgba(0,0,0,.1),rgba(0,0,0,.1)),var(--mc-vanilla-green-5);
-" class="MC_Button MC_Button_Hero MC_Glyph_Link_B MC_Button">Previous...</button>
-        <br>
-<button onclick="alert(`# 私人游戏服务器服主玩家公约（个人建议）
+" class="MC_Button MC_Button_Hero MC_Glyph_Link_B MC_Button" onmouseenter="playAudio('assets/prev.mp3')" >上一页</button>
+        <br><button onclick="audioAllowPlay = !audioAllowPlay;if(audioAllowPlay){playAudio('assets/nrton.mp3');}else{stopAudio();}" style="box-shadow: inset 0 -6px 0 var(--mc-vanilla-green-6),inset 0 6px 0 var(--mc-vanilla-green-4);
+  color: var(--mc-core-white);
+  font-weight: 800;
+  letter-spacing: .03em;
+  text-transform: uppercase;border: 2px solid var(--mc-core-grey-6);
+  display: inline-flex;
+  font-size: 1.125rem;
+  line-height: 1.25rem;
+  min-width: 4.75rem;
+  padding: .9375rem 1.75rem;
+    padding-right: 1.75rem;
+  text-decoration: none;background: linear-gradient(0deg,rgba(0,0,0,.1),rgba(0,0,0,.1)),var(--mc-vanilla-green-5);
+  height: 150px;
+  width:150px;
+  position:absolute;
+  bottom:10px;
+  right:10px;
+" class="MC_Button MC_Button_Hero MC_Glyph_Link_B MC_Button" onmouseenter="playAudio('assets/ons.mp3')">无障碍播报</button>
+<button onclick="playAudio('assets/rule.mp3');if(audioAllowPlay==false){alert(`# 私人游戏服务器服主玩家公约（个人建议）
 
 ## 0 总则
 0.1 本公约依据《中华人民共和国宪法》《中华人民共和国网络安全法》《中华人民共和国未成年人保护法》《关于进一步严格管理切实防止未成年人沉迷网络游戏的通知》等国家法律法规与政策文件制定，适用于国内私人游戏服务器生态治理。
@@ -279,8 +296,9 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
 ## 4 附则
 4.1 本公约为公益性行业自律规范，用于规范私人游戏服务器运营秩序、保护未成年人健康成长、净化网络游戏生态。
 4.2 本公约内容如有与国家法律法规、官方政策冲突，以国家官方规定为准。
-4.3 所有私人服务器服主与玩家进入服务器参与游玩，即视为默认、自愿遵守本公约全部条款。`)" class="MC_Button MC_Button_Hero MC_Button_Style_FullWidth MC_Glyph_Link_B MC_Style_Gold_1 MC_mediaBlockF_setStorageKeys" style="width:auto">服主玩家公约</button>
+4.3 所有私人服务器服主与玩家进入服务器参与游玩，即视为默认、自愿遵守本公约全部条款。`);}" class="MC_Button MC_Button_Hero MC_Button_Style_FullWidth MC_Glyph_Link_B MC_Style_Gold_1 MC_mediaBlockF_setStorageKeys" onmouseenter="playAudio('assets/2.mp3')" style="width:auto">服主玩家公约</button>
 <script>
+    let audioAllowPlay = false;
    let listvar = '';
  // 【警告】密钥明文前端，仅本地离线使用！禁止公网部署！
     const DB_INFO = {
@@ -325,7 +343,9 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
         return null; // 返回null，代表不覆盖页面
     }
 }
-
+function stopAudio() {  
+    document.getElementById('audio').pause();
+}
     async function writeDB(tag, value) {
         const form = new FormData();
         form.append("user", DB_INFO.user);
@@ -376,7 +396,7 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
             document.getElementById('mods').innerText = modText.replace(document.getElementById('adript').value+'_'+'mcmod','').replace('"}','').replaceAll('\"','');
             document.getElementById('version').innerText = verText.replace(document.getElementById('adript').value+'_'+'mcversion','').replace('"}','').replaceAll('\"','');
             document.getElementById('allowance').innerText = allowanceText.replace(document.getElementById('adript').value+'_'+'allowance','').replace('"}','').replaceAll('\"','');
-             document.getElementById('list').innerHTML = ls.replace(',','<br>').replace('"}','');
+             document.getElementById('list').innerHTML = ls.replaceAll(',','<br>').replace('"}','').replaceAll('\"','');
              listvar = ls.replace('"}','').replaceAll('\"','');
 
                 if(document.activeElement!==document.getElementById("editInput")){
@@ -396,7 +416,7 @@ margin:0;padding:10px;background-color:#000000;color:rgb(253, 255, 255)">
     }
 
     // 提交修改
-
+playAudio('assets/nh.mp3');
     // 启动轮询
     refreshAll();
     setInterval(refreshAll, 5000);
@@ -439,6 +459,16 @@ function prev(){
     }
     document.getElementById('adript').value=list[i].trim().replace('\"', '');
     refreshAll();
+}
+
+function playAudio(url) {
+    if(audioAllowPlay === false){
+        return;
+    }
+
+    const audio = document.getElementById('audio');
+    audio.src = url;
+    audio.play();
 }
 </script>
 </body>
